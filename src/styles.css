@@ -1,1 +1,12 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --verde: #2e7d32;
+  --verde-claro: #e8f5e9;
+  --laranja: #f57c00;
+  --vermelho: #d32f2f;
+}
+
+body {
+  background: var(--verde-claro);
+  margin: 0;
+  font-family: Arial, sans-serif;
+}

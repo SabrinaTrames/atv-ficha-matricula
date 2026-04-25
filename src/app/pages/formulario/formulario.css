@@ -1,0 +1,170 @@
+:root {
+  --verde: #2e7d32;
+  --verde-claro: #e8f5e9;
+  --laranja: #bf6204;
+  --vermelho: #d32f2f;
+}
+
+body {
+  background: var(--verde-claro);
+  margin: 0;
+}
+
+.container {
+  width: 95%;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 40px;
+  border-radius: 12px;
+  background: rgb(180, 216, 163);
+  border-top: 8px solid var(--verde);
+}
+
+h2 {
+  color: var(--laranja);
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+}
+
+input, select {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* telefone */
+.tel-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* add telefones */
+.add {
+  width: fit-content;
+  padding: 8px 14px;
+  background: #f57c00;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.add:hover {
+  background: #e65100;
+}
+
+button {
+  padding: 12px;
+  background: var(--verde);
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+
+.btn-cadastrar {
+  width: 100%;
+  margin-top: 10px;
+  grid-column: 1 / -1;
+  padding: 12px;
+  background: var(--verde);
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+
+button:disabled {
+  background: #69c56c; /* verde claro */
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+button:not(:disabled):hover{
+  background: #1b5e20;
+}
+
+.resultado-card {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f1f8e9;
+  border-left: 5px solid var(--verde);
+  border-radius: 8px;
+}
+
+small {
+  color: var(--vermelho);
+  font-size: 13px;
+}
+
+.termos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.termos label {
+  margin: 0;
+}
+
+.termos input {
+  transform: scale(1.3); 
+  cursor: pointer;
+  width: auto;
+}
+
+.rodape-form {
+  grid-column: 1 / -1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  margin-top: 20px;
+}
+
+.full {
+  grid-column: span 2;
+}
+
+/* ASTERISCO */
+.obrigatorio {
+  color: var(--vermelho);
+}
+
+/* 🔥 RESPONSIVO CORRETO */
+@media (max-width: 768px) {
+
+  form {
+    grid-template-columns: 1fr; 
+    gap: 20px;
+  }
+
+  .full {
+    grid-column: span 1; 
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+}

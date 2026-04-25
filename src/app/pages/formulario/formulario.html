@@ -1,0 +1,146 @@
+<div class="container">
+
+  <h2>Ficha de Matrícula - IFES</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <!-- Nome completo -->
+    <div class="campo">
+      <!-- <label>Nome *</label> -->
+      <label>Nome <span class="obrigatorio">*</span></label>
+      <input formControlName="nome">
+      <small *ngIf="form.get('nome')?.invalid && form.get('nome')?.touched">
+        Nome inválido
+      </small>
+    </div>
+
+    <!-- E-mail -->
+    <div class="campo">
+      <label>E-mail <span class="obrigatorio">*</span></label>
+      <input formControlName="email">
+      <small *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+        Email inválido
+      </small>
+    </div>
+
+    <!--  Telefone (um ou mais) -->
+    <div class="campo full">
+      <label>Telefones <span class="obrigatorio">*</span></label>
+
+      <div formArrayName="telefones">
+        <div *ngFor="let tel of telefones.controls; let i = index" class="tel-group">
+          <input [formControlName]="i" placeholder="Telefone">
+          <small *ngIf="telefones.controls[i].invalid && telefones.controls[i].touched">
+            Telefone obrigatório
+          </small>
+
+          <button type="button" (click)="removerTelefone(i)" *ngIf="telefones.length > 1">
+            ❌
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="add" (click)="adicionarTelefone()">
+        + Adicionar telefone
+      </button>
+    </div>
+
+    <!-- Idade -->
+    <div class="campo">
+      <label>Idade <span class="obrigatorio">*</span></label>
+      <input type="number" formControlName="idade">
+      <small *ngIf="form.get('idade')?.invalid && form.get('idade')?.touched">
+        Idade inválida
+      </small>
+    </div>
+
+    <!-- Senha -->
+    <div class="campo">
+      <label>Senha <span class="obrigatorio">*</span></label>
+      <input type="password" formControlName="senha">
+      <small *ngIf="form.get('senha')?.invalid && form.get('senha')?.touched">
+        Mínimo 6 caracteres
+      </small>
+    </div>
+
+    <!-- Confirmar senha -->
+    <div class="campo">
+      <label>Confirmar Senha <span class="obrigatorio">*</span></label>
+      <input type="password" formControlName="confirmarSenha">
+
+      <small *ngIf="!senhasIguais() && form.get('confirmarSenha')?.touched">
+        Senhas não coincidem
+      </small>
+    </div>
+
+    <!-- Gênero -->
+    <div class="campo">
+      <label>Gênero <span class="obrigatorio">*</span></label>
+      <select formControlName="genero">
+        <option value="">Selecione</option>
+        <option>Feminino</option>
+        <option>Masculino</option>
+        <option>Prefiro não dizer</option>
+      </select>
+      <small *ngIf="form.get('genero')?.invalid && form.get('genero')?.touched">
+        Campo obrigatório
+      </small>
+    </div>
+
+    <!-- Cidade -->
+    <div class="campo">
+      <label>Cidade <span class="obrigatorio">*</span></label>
+      <select formControlName="cidade">
+        <option value="">Selecione</option>
+        <option>Colatina</option>
+        <option>Marilândia</option>
+        <option>Linhares</option>
+        <option>Vitória</option>
+        <option>Serra</option>
+        <option>Outra</option>
+      </select>
+      <small *ngIf="form.get('cidade')?.invalid && form.get('cidade')?.touched">
+        Campo obrigatório
+      </small>
+    </div>
+
+    <!-- Aceite dos termos -->
+    <div class="rodape-form">
+        <div class="termos">
+            <input type="checkbox" formControlName="termos">
+            <label>Aceito os termos <span class="obrigatorio">*</span></label>
+        </div>
+
+        <button type="submit" class="btn-cadastrar" [disabled]="form.invalid || !senhasIguais()">
+            Cadastrar
+        </button>
+
+    </div>
+
+  </form>
+
+  <!-- Resultado final -->
+  <div class="resultado" *ngIf="dados">
+    <h4>Matrícula cadastrada com sucesso!</h4>
+     <div class="resultado-card" *ngIf="dados">
+
+  <h3>Dados enviados: </h3>
+
+  <ul>
+    <li><strong>Nome:</strong> {{ dados.nome }}</li>
+    <li><strong>E-mail:</strong> {{ dados.email }}</li>
+    <li>
+      <strong>Telefones:</strong>
+      <ul>
+        <li *ngFor="let t of dados.telefones">{{ t }}</li>
+      </ul>
+    </li>
+    <li><strong>Idade:</strong> {{ dados.idade }}</li>
+    <li><strong>Gênero:</strong> {{ dados.genero }}</li>
+    <li><strong>Cidade:</strong> {{ dados.cidade }}</li>
+  </ul>
+
+</div>
+  </div>
+
+</div>
